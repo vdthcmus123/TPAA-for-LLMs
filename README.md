@@ -11,7 +11,7 @@
 | 1 | Trình bày paper | Báo cáo đối chiếu: `reports/benchmark_results_project_plan.md` |
 | 2 | Baseline NLP trên MRBench | **Xong.** Naive Bayes, Word2Vec + Random Forest, BERT (`src/baseline.py` → `reports/baseline/`) |
 | 3 | Phương pháp LLM trên cùng tập test | Qwen3.8-27B judge zero-shot đã chấm 1.589 response MRBench (`reports/mrbench_molab_outputs.zip`). **Còn thiếu:** tính macro-F1 trên 314 response test bằng cùng hàm metric của mục 2 |
-| 4 | Dataset nhóm tự xây (TPAA v1) | **Xong phần dữ liệu:** 150 hội thoại, 1.550 response, schema MRBench (`data/tpaa_dataset/`). **Còn thiếu:** gán 8 nhãn và thống kê nhãn |
+| 4 | Dataset nhóm tự xây (TPAA v1) | Đã gộp 150 hội thoại, 1.550 phản hồi và 12.400 nhãn. [Báo cáo](output/pdf/Report.pdf) gồm κ, DAMR và các nhãn cần duyệt. Hai tệp gán chung 2 và 4 trùng nhau. |
 | 5–6 | Tự chọn | Chưa thực hiện. Xem [Các bước tiếp theo](#các-bước-tiếp-theo) |
 
 ### TPAA v1
@@ -44,8 +44,8 @@ data/
   processed/                       Bảng response MRBench đã chuẩn hóa (src/baseline.py tạo ra)
   tpaa_dataset/                    Dataset TPAA v1 của nhóm (README riêng)
     tpaa_mrbench_v1.json           150 hội thoại, chỉ Expert/Novice, nhãn trống (SHA-256 bd818191…)
-    tpaa_mrbench_v1_with_llm.json  Bản đầy đủ: + 9 LLM tutor = 1.550 response, nhãn trống  ← dùng bản này
-    annotation_sheet_with_llm.csv  Bảng gán nhãn, mỗi dòng một response (1.550 dòng)      ← gán nhãn ở đây
+    tpaa_mrbench_v1_with_llm.json  Bản gộp đủ 8 nhãn cho 1.550 phản hồi
+    annotation_sheet_with_llm.csv  Bảng trống lúc sinh phản hồi
     tpaa_metadata_v1.csv           Đáp án đúng/sai, loại lỗi, nguồn gốc từng hội thoại
     overlap_audit_v1.csv, quality_summary_v1.json, draft_disposition_v0.3.csv
     drafts_v0.3/                   Bản nháp cũ (chỉ cần khi dựng lại dataset)
@@ -53,14 +53,17 @@ data/
       open_models/                 Kết quả moLab: 750 response của model mở + qa_report + MANIFEST
       api_responses.csv            600 response của 4 model API (có cost_usd, response_raw)
       api_responses_qa_errors_archive.csv   Lần gọi lỗi QA đã được gọi lại (lưu để truy vết)
+  anotations/                      Bốn bản gán chung, nhật ký phân xử và anotator_agree.json
 notebooks/
   molab_tpaa_generation.py         Sinh response TPAA bằng model mở trên moLab (v3)
   molab_mrbench_multimodel_benchmark.py   Lần chạy trên MRBench: sinh response + Qwen judge (nguồn số liệu báo cáo)
 reports/
+  tpaa/                            Cohen và Fleiss κ, phiếu gán, nhãn sửa và DAMR
   benchmark_results_project_plan.md   Báo cáo kết quả MRBench + kế hoạch
   baseline/                        Metrics, predictions, split manifest của mục 2
   mrbench_molab_outputs.zip        Output moLab của lần chạy MRBench
 scripts/
+  finalize_tpaa.py                 Gộp nhãn từ 4 bản Git và tính các chỉ số TPAA
   build_tpaa_dataset.py            Dựng + kiểm tra dataset TPAA (nội dung ở tpaa_items_*.py, tpaa_verbose_solutions.py,
                                    tpaa_explanations.py, tpaa_expert_revisions.py)
   run_api_tutors.py                Sinh response bằng API (OpenRouter / Gemini / Claude), tự giãn nhịp khi bị 429
@@ -106,7 +109,9 @@ Macro-F1 và accuracy của bài toán phân loại này là đại lượng kh�
 
 ## Mục 4: Dataset TPAA
 
-Chi tiết ở [`data/tpaa_dataset/README.md`](data/tpaa_dataset/README.md). Toàn bộ quy trình đã chạy xong. Chỉ cần chạy lại khi muốn tái lập:
+Xem [cách gộp và kiểm tra nhãn](data/tpaa_dataset/README.md#bản-gộp-đã-gán-nhãn). Chạy `python scripts/finalize_tpaa.py --check` để đối chiếu dữ liệu và các bảng kết quả. Bỏ `--check` để dựng lại JSON và CSV.
+
+Các lệnh sau tái lập khâu sinh phản hồi ban đầu. Bước 4 ghi đè JSON bằng bản chưa gán nhãn. Sau bước này, chạy lại `python scripts/finalize_tpaa.py` để khôi phục bản đã gán nhãn từ các commit nguồn.
 
 ```powershell
 # 1. Dựng lại dataset từ mã nguồn (SHA-256 phải là bd818191...)
@@ -133,9 +138,9 @@ python scripts/merge_llm_responses.py --dataset data/tpaa_dataset/tpaa_mrbench_v
 
 ## Các bước tiếp theo
 
-### Bước 1. Gán 8 nhãn (mục 4, mỗi người ≥ 250 mẫu)
+### Bước 1. Duyệt 8 nhãn đã gộp
 
-Làm trên `annotation_sheet_with_llm.csv`, dùng đúng tập nhãn của paper:
+Đối chiếu các quyết định trong [nhật ký phân xử](data/anotations/adjudication.csv) với các tiêu chí dưới đây.
 
 | Chiều | Câu hỏi khi gán | Nhãn |
 | --- | --- | --- |
@@ -148,11 +153,7 @@ Làm trên `annotation_sheet_with_llm.csv`, dùng đúng tập nhãn của paper
 | Tutor_Tone | Giọng điệu | `Encouraging` / `Neutral` / `Offensive` |
 | humanlikeness | Câu trả lời có tự nhiên như người không? | `Yes` / `To some extent` / `No` |
 
-Cách làm đề xuất:
-1. **Chia việc theo hội thoại, không theo dòng.** Một người gán trọn các response của một hội thoại, để so sánh các tutor trên cùng ngữ cảnh. Với 4 người, mỗi người khoảng 37 hội thoại (≈ 390 response).
-2. **Gán thử trước.** Cả nhóm cùng gán 5 hội thoại, thảo luận những chỗ lệch rồi chốt hướng dẫn.
-3. **Gán đôi 20%.** Khoảng 30 hội thoại (≈ 310 response) do hai người gán độc lập, ghi vào cột `annotator_1` / `annotator_2`, để tính Cohen κ cho từng chiều. Nếu lệch thì `adjudicator` quyết.
-4. **Tổng hợp.** Gộp nhãn cuối vào `tpaa_mrbench_v1_with_llm.json`, rồi thống kê: phân bố nhãn theo chiều và theo tutor, κ, và DAMR theo tutor như cách paper so sánh các tutor.
+Ưu tiên kiểm tra nguồn gốc hai tệp trùng, 258 ô hòa 2-2, 50 ô có phiếu 2-1-1 và [3 ô gán riêng đã sửa](reports/tpaa/repairs.csv). Đợt này có 15 hội thoại gán chung (10%).
 
 ### Bước 2. Hoàn thiện mục 3
 

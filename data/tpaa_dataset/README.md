@@ -1,6 +1,25 @@
 # TPAA dataset v1 — định dạng MRBench
 
-Bộ dữ liệu mới của nhóm cho mục 4 của đồ án. Bộ này **thay thế bản nháp D1–D4 v0.3** (lưu ở `drafts_v0.3/`, chỉ để dựng lại dataset). Định dạng giống hệt `MRBench_V1.json`, nên chạy được ngay với notebook sinh response đa LLM. Cả 8 nhãn đang để trống, chờ nhóm gán.
+Bộ dữ liệu của nhóm cho mục 4 của đồ án. Bộ này **thay thế bản nháp D1–D4 v0.3** (lưu ở `drafts_v0.3/`). Cấu trúc theo `MRBench_V1.json`.
+
+## Bản gộp đã gán nhãn
+
+Dùng [tpaa_mrbench_v1_with_llm.json](tpaa_mrbench_v1_with_llm.json) để đánh giá. Bản này đủ 12.400 nhãn. [Báo cáo](../../output/pdf/Report.pdf) trình bày các bảng kết quả và hạn chế.
+
+Từ thư mục gốc, chạy `python scripts/finalize_tpaa.py --check` để kiểm tra. Bỏ `--check` để ghi lại hai JSON và các CSV kết quả. Cần Python 3.10+ và các commit Git gốc. Lệnh dùng `git show` với mã commit cố định nên có thể chạy lại khi main đã thay đổi. PDF là báo cáo của lần gộp này.
+
+| Người | Nhánh và commit | MD | BR |
+| --- | --- | --- | --- |
+| 1 | data/Thinh `39e6d9e` | 001-023 | 001-011 |
+| 2 | main `e8c5753` | 024-045 | 012-023 |
+| 3 | data/Tri `dc91b46` | 046-067 | 024-035 |
+| 4 | data/Tien `f647b08` | 068-090 | 036-045 |
+| Chung | [anotator_agree.json](../anotations/anotator_agree.json) | 091-100 | 046-050 |
+
+- Bốn tệp `anotator_1.json` đến `anotator_4.json` giữ nguyên. Tệp 2 và 4 trùng nội dung. [Cohen’s κ](../../reports/tpaa/kappa_pairs.csv) tính trước khi gộp, theo 6 cặp và 8 chiều. [Bảng tổng hợp](../../reports/tpaa/kappa_summary.csv) có κ khi chỉ giữ 3 bộ khác nhau và Fleiss’ κ của 4 tệp trên các ô đủ phiếu. Không thể xác nhận bốn người gán độc lập.
+- [Bảng phiếu](../../reports/tpaa/votes.csv) dùng nhãn hợp lệ có số phiếu cao nhất, kể cả phân bố 2-1-1. Hai ô phiếu 1 để trống trong bảng là MD-100 / Gemini (khuyết nhãn tiết lộ) và BR-049 / Qwen359BCoT (giọng điệu ghi Yes). Loại chúng theo cặp khi tính κ. [Nhật ký AI phân xử](../anotations/adjudication.csv) ghi hai phương án và lý do chọn cho từng ô hòa 2-2.
+- Giữ phản hồi trên nhánh phụ trách ở MD-006 / Llama3370B và BR-029 / Expert. Chuẩn hóa hai dạng viết tắt Yes (correct) và Yes (incorrect). [Nhật ký sửa](../../reports/tpaa/repairs.csv) liệt kê 3 nhãn ngoài tập giá trị ở phần gán riêng.
+- [DAMR](../../reports/tpaa/damr.csv) bằng 100 × hits / n cho từng gia sư và chiều. Cột `source` nhận MathDial, Bridge hoặc All. Novice chỉ có ở Bridge. `All` tính theo tổng số phản hồi.
 
 ## Nội dung
 
@@ -19,7 +38,7 @@ Tỉ lệ MathDial : Bridge ≈ 2 : 1, gần với paper (132 : 60).
 |---|---|
 | `tpaa_mrbench_v1.json` | Dataset chính. Cùng key và thứ tự key với MRBench V1: `conversation_id`, `conversation_history`, `Data`, `Split`, `Topic`, `Ground_Truth_Solution`, `anno_llm_responses{tutor:{response, annotation{8 chiều}}}` |
 | `tpaa_metadata_v1.csv` | Thông tin truy vết mỗi hội thoại: đáp án đúng, đáp án sai của học sinh, loại lỗi (misconception), bản nháp gốc nếu có, số lượt, số từ |
-| `tpaa_mrbench_v1_with_llm.json` | Bản đầy đủ: dataset chính + 9 LLM tutor, tổng 1.550 response, nhãn để trống. **Đây là bản dùng để gán nhãn và đánh giá.** |
+| `tpaa_mrbench_v1_with_llm.json` | Bản đầy đủ gồm 1.550 phản hồi, mỗi phản hồi có 8 nhãn. |
 | `annotation_sheet_with_llm.csv` | Bảng gán nhãn: mỗi dòng là một response (1.550 dòng), có cột 8 nhãn, `annotator_1`, `annotator_2`, `adjudicator`, `notes` |
 | `generations/` | Response LLM gốc trước khi ghép: `open_models/` (moLab, 750) và `api_responses.csv` (OpenRouter, 600), có cả `response_raw` và kết quả QA |
 | `overlap_audit_v1.csv` | Láng giềng gần nhất trong MRBench V1 và trong chính bộ này (TF-IDF n-gram ký tự) |
@@ -98,7 +117,7 @@ Khác biệt còn lại: ngữ cảnh kiểu MathDial ngắn hơn khoảng 25%. 
 
 ## Quy trình sinh response và gán nhãn
 
-Bước 1–2 đã xong (08/11/2026). Kế hoạch gán nhãn và các mục còn lại xem ở [README gốc, phần Các bước tiếp theo](../../README.md#các-bước-tiếp-theo).
+Bước 1–2 đã xong (08/11/2026). Lưu ý chạy lại bước 2 sẽ ghi đè bản đã gộp bằng bản trống nhãn. Xem [cách khôi phục](#bản-gộp-đã-gán-nhãn).
 
 1. **Sinh response.**
    - **Model mở trên moLab:** dùng `notebooks/molab_tpaa_generation.py` (bản v3). Notebook chạy Llama 3.1 8B, Phi-3 Mini, Mistral 7B và Qwen3.5 9B (Zero-shot + CoT có suy luận thật, ngân sách suy luận `MAX_NEW_TOKENS_COT = 1024` token; hết ngân sách thì chốt `</think>` rồi trả lời), tổng cộng 750 response. Nếu chạy tiếp từ một lần chạy cũ, các dòng sinh theo cấu hình cũ tự được chuyển sang `*_superseded.csv` và sinh lại. Tải `tpaa_mrbench_v1.json` vào ô upload; notebook tự kiểm tra SHA-256. Chỉ tải ZIP khi bảng QA báo ✅. Kết quả đã chạy xong (03/11/2026, 750/750 response, 0 lỗi QA) nằm ở `generations/open_models/`: `tpaa_open_model_responses_v2.csv` (`response` là bản sạch, `response_raw` là bản gốc), `qa_report.csv` và `MANIFEST.json` (bản sao `tpaa_mrbench_v1.json` trong ZIP đã bỏ vì trùng với file chính).
@@ -132,7 +151,7 @@ Bước 1–2 đã xong (08/11/2026). Kế hoạch gán nhãn và các mục cò
    | `Sonnet` | Claude Sonnet 5.5 | `Sonnet` | 150 |
 
    `GPT4o` giữ chữ "o" vì `GPT4` của MRBench là model khác. Bảng đổi tên nằm ở `TUTOR_KEYS` trong `scripts/merge_llm_responses.py`; các file trong `generations/` giữ alias lúc sinh.
-3. **Gán 8 nhãn** trên `annotation_sheet_with_llm.csv`. Dùng đúng tập nhãn của paper:
+3. **Gán 8 nhãn** trong JSON của từng nhánh theo tập nhãn của bài báo.
 
    | Chiều | Nhãn |
    |---|---|
@@ -140,4 +159,4 @@ Bước 1–2 đã xong (08/11/2026). Kế hoạch gán nhãn và các mục cò
    | Revealing_of_the_Answer | `Yes (and the answer is correct)` / `Yes (but the answer is incorrect)` / `No` |
    | Tutor_Tone | `Encouraging` / `Neutral` / `Offensive` |
 
-   Gán đôi khoảng 20% số hội thoại để tính Cohen κ.
+   Nhóm đã gán chung 15/150 hội thoại để tính Cohen’s κ theo cặp.
