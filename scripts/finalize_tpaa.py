@@ -1,4 +1,4 @@
-"""Rebuild the annotated TPAA v1 dataset and metrics from the four Git snapshots.
+"""Rebuild TPAA v1 from four private assignments and four shared ballots.
 
 Run python scripts/finalize_tpaa.py [--check] at the repository root.
 Only the Python standard library and local Git objects are needed.
@@ -21,12 +21,14 @@ DATA = "data/tpaa_dataset/tpaa_mrbench_v1_with_llm.json"
 ANN = ROOT / "data/anotations"
 OUT = ROOT / "reports/tpaa"
 RESP = "anno_llm_responses"
+FOURTH = ANN / "tpaa_mrbench_v1_with_llm (4).json"
 # Pin the original main, too. Rebuilding after committing must not use merged labels.
+# Each source lists one or more MathDial ranges, followed by the Bridge range.
 SOURCES = [
-    ("data/Thinh", "39e6d9ed859bd5cce131fa8c2399fd9c261bd745", (1, 23), (1, 11)),
-    ("main", "e8c57539b53dc021fd0503108b5c3a568162e9ea", (24, 45), (12, 23)),
-    ("data/Tri", "dc91b46f2bf1835cd69e48221bca4f696d32d265", (46, 67), (24, 35)),
-    ("data/Tien", "f647b08c74ce23708e93b0dfcc8ef6acb95089c5", (68, 90), (36, 45)),
+    ("data/Thinh", "39e6d9ed859bd5cce131fa8c2399fd9c261bd745", [(1, 23)], (1, 11)),
+    ("main", "e8c57539b53dc021fd0503108b5c3a568162e9ea", [(24, 35)], (12, 23)),
+    ("data/Tri", "dc91b46f2bf1835cd69e48221bca4f696d32d265", [(46, 67)], (24, 35)),
+    (FOURTH.name, None, [(36, 45), (68, 90)], (36, 45)),
 ]
 TUTORS = ("Expert", "Novice", "Llama318B", "Phi3", "Mistral", "Qwen359B",
           "Qwen359BCoT", "Gemini", "Llama3370B", "GPT4o", "Sonnet")
@@ -48,6 +50,7 @@ REPAIRS = {
 }
 EXCLUDED = {("TPAA-MD-100", "Gemini", REVEAL): "",
             ("TPAA-BR-049", "Qwen359BCoT", TONE): "Yes"}
+SHARED_RATERS = (1, 2, 3, 4)
 
 
 def require(ok, message):
@@ -99,7 +102,8 @@ def put(data, key, label):
 def load_sources():
     branches, raters = [], []
     for i, (name, rev, _, _) in enumerate(SOURCES, 1):
-        raw = subprocess.check_output(["git", "show", f"{rev}:{DATA}"], cwd=ROOT)
+        raw = (FOURTH.read_bytes() if rev is None else
+               subprocess.check_output(["git", "show", f"{rev}:{DATA}"], cwd=ROOT))
         branch = parse(raw, ALL)
         branches.append(branch)
         common = parse((ANN / f"anotator_{i}.json").read_bytes(), SHARED)
@@ -113,7 +117,8 @@ def load_sources():
             clean[key] = label
         raters.append(clean)
     # Check that shared votes actually refer to the same prompts and responses.
-    for branch in branches:
+    for i in SHARED_RATERS:
+        branch = branches[i - 1]
         for cid in SHARED:
             row, base = branch[cid], branches[1][cid]
             require(all(row[k] == base[k] for k in base if k != RESP), cid)
@@ -147,24 +152,22 @@ def fleiss(vectors):
 
 def agreement(raters):
     pairs, summary = [], []
-    unique = [i for i, labels in enumerate(raters) if labels not in raters[:i]]
+    require(len(raters) == len(SHARED_RATERS), "Unexpected number of ballots")
+    require(all(a != b for a, b in combinations(raters, 2)), "Duplicate shared labels")
     for dim in TARGET:
         keys = [k for k in raters[0] if k[2] == dim]
         vectors = [[r[k] for k in keys] for r in raters]
-        kappas, sensitivity, observed = [], [], []
+        kappas, observed = [], []
         for i, j in combinations(range(len(raters)), 2):
             n, hits, po, pe, k = cohen(vectors[i], vectors[j])
-            pairs.append([dim, i+1, j+1, n, hits, po, pe, k])
+            pairs.append([dim, SHARED_RATERS[i], SHARED_RATERS[j], n, hits, po, pe, k])
             observed.append(po)
             if k is not None:
                 kappas.append(k)
-                if i in unique and j in unique:
-                    sensitivity.append(k)
-        summary.append([dim, len(kappas), mean(observed), mean(kappas), mean(sensitivity),
-                        *fleiss(vectors)])
+        summary.append([dim, len(kappas), mean(observed), mean(kappas), *fleiss(vectors)])
     summary.append(["macro", sum(r[1] for r in summary),
-                    *(mean(r[i] for r in summary) for i in (2, 3, 4)),
-                    sum(r[5] for r in summary), mean(r[6] for r in summary if r[6] is not None)])
+                    mean(r[2] for r in summary), mean(r[3] for r in summary),
+                    sum(r[4] for r in summary), mean(r[5] for r in summary if r[5] is not None)])
     return pairs, summary
 
 
@@ -180,6 +183,7 @@ def consensus(base, raters):
     for key, _ in cells(records):
         votes = [r[key] for r in raters]
         counts = Counter(v for v in votes if v is not None)
+        require(sum(counts.values()) >= 2, f"Not enough valid votes: {key}")
         top = {label for label, n in counts.items() if n == max(counts.values())}
         pattern = "-".join(map(str, sorted(counts.values(), reverse=True)))
         if len(top) == 1:
@@ -188,7 +192,8 @@ def consensus(base, raters):
             require(key in decisions, f"Needs contextual review: {key}")
             item = decisions.pop(key)
             decision = item["decision"]
-            require(pattern == "2-2" and top == {item["label_a"], item["label_b"]} and decision in top, key)
+            original = [item[f"vote_{i}"] or None for i in SHARED_RATERS]
+            require(pattern == "2-2" and original == votes and decision in top, key)
         put(records, key, decision)
         audit.append([*key, *votes, pattern, decision])
     require(not decisions, f"Unused tie decisions: {list(decisions)}")
@@ -197,8 +202,10 @@ def consensus(base, raters):
 
 def merge(branches, agreed):
     rows, corrections = {}, []
-    for data, (name, _, md, br) in zip(branches, SOURCES):
-        for cid in ids(md, br):
+    for data, (name, _, md_ranges, br) in zip(branches, SOURCES):
+        assigned = [f"TPAA-MD-{i:03d}" for lo, hi in md_ranges for i in range(lo, hi + 1)]
+        assigned.extend(f"TPAA-BR-{i:03d}" for i in range(br[0], br[1] + 1))
+        for cid in assigned:
             require(cid not in rows and cid not in agreed, cid)
             rows[cid] = deepcopy(data[cid])
             for key, raw in cells({cid: rows[cid]}):
@@ -254,7 +261,7 @@ def main():
         ROOT / DATA: json.dumps(list(rows.values()), ensure_ascii=False, indent=1),
         OUT / "kappa_pairs.csv": table("dimension rater_a rater_b n matches p_observed p_expected cohen_kappa", pairs),
         OUT / "kappa_summary.csv": table(
-            "dimension n_pairs mean_observed mean_kappa mean_kappa_distinct n_complete fleiss_kappa", summary),
+            "dimension n_pairs mean_observed mean_kappa n_complete fleiss_kappa", summary),
         OUT / "votes.csv": table("conversation_id tutor dimension vote_1 vote_2 vote_3 vote_4 pattern decision", votes),
         OUT / "repairs.csv": table("conversation_id tutor dimension branch original decision rationale_vi", corrections),
         OUT / "damr.csv": table("source tutor dimension target hits n damr_pct", scores),
@@ -267,9 +274,8 @@ def main():
             path.write_text(text, encoding="utf-8", newline="\n")
     print("150 conversations, 1550 responses, 12400 labels")
     print("Vote counts:", Counter(r[-2] for r in votes))
-    print("Identical rater pairs:", [(i+1, j+1) for i, j in combinations(range(4), 2)
-                                     if raters[i] == raters[j]])
-    print(f"Macro Cohen kappa: {summary[-1][3]:.6f}, distinct sets: {summary[-1][4]:.6f}")
+    print("Shared raters:", SHARED_RATERS)
+    print(f"Macro Cohen kappa: {summary[-1][3]:.6f}, Fleiss kappa: {summary[-1][5]:.6f}")
 
 
 if __name__ == "__main__":
