@@ -6,18 +6,21 @@ Bộ dữ liệu của nhóm cho mục 4 của đồ án. Bộ này **thay thế
 
 Dùng [tpaa_mrbench_v1_with_llm.json](tpaa_mrbench_v1_with_llm.json) để đánh giá. Bản này đủ 12.400 nhãn. [Báo cáo](../../output/pdf/Report.pdf) trình bày các bảng kết quả và hạn chế.
 
-Từ thư mục gốc, chạy `python scripts/finalize_tpaa.py --check` để kiểm tra. Bỏ `--check` để ghi lại hai JSON và các CSV kết quả. Cần Python 3.10+ và các commit Git gốc. Lệnh dùng `git show` với mã commit cố định nên có thể chạy lại khi main đã thay đổi. PDF là báo cáo của lần gộp này.
+Từ thư mục gốc, chạy lần lượt `python scripts/finalize_tpaa.py --check` và `python scripts/summarize_tpaa_labels.py --check` để kiểm tra. Bỏ `--check` để ghi lại hai JSON và các CSV, gồm [thống kê](../../reports/tpaa/dataset_summary.csv) và [phân phối nhãn](../../reports/tpaa/label_distribution.csv). Cần Python 3.10+ và các commit Git gốc. Lệnh dùng `git show` với mã commit cố định nên có thể chạy lại khi main đã thay đổi. Hai lệnh không tự cập nhật PDF.
 
-| Người | Nhánh và commit | MD | BR |
+| Người | Nguồn dữ liệu | MD | BR |
 | --- | --- | --- | --- |
 | 1 | data/Thinh `39e6d9e` | 001-023 | 001-011 |
-| 2 | main `e8c5753` | 024-045 | 012-023 |
+| 2 | main `e8c5753` | 024-035 | 012-023 |
 | 3 | data/Tri `dc91b46` | 046-067 | 024-035 |
-| 4 | data/Tien `f647b08` | 068-090 | 036-045 |
+| 4 | [tpaa_mrbench_v1_with_llm (4).json](../anotations/tpaa_mrbench_v1_with_llm%20%284%29.json) | 036-045, 068-090 | 036-045 |
 | Chung | [anotator_agree.json](../anotations/anotator_agree.json) | 091-100 | 046-050 |
 
-- Bốn tệp `anotator_1.json` đến `anotator_4.json` giữ nguyên. Tệp 2 và 4 trùng nội dung. [Cohen’s κ](../../reports/tpaa/kappa_pairs.csv) tính trước khi gộp, theo 6 cặp và 8 chiều. [Bảng tổng hợp](../../reports/tpaa/kappa_summary.csv) có κ khi chỉ giữ 3 bộ khác nhau và Fleiss’ κ của 4 tệp trên các ô đủ phiếu. Không thể xác nhận bốn người gán độc lập.
-- [Bảng phiếu](../../reports/tpaa/votes.csv) dùng nhãn hợp lệ có số phiếu cao nhất, kể cả phân bố 2-1-1. Hai ô phiếu 1 để trống trong bảng là MD-100 / Gemini (khuyết nhãn tiết lộ) và BR-049 / Qwen359BCoT (giọng điệu ghi Yes). Loại chúng theo cặp khi tính κ. [Nhật ký AI phân xử](../anotations/adjudication.csv) ghi hai phương án và lý do chọn cho từng ô hòa 2-2.
+- Dùng 4 tệp `anotator_1.json` đến `anotator_4.json` cho phần chung. Sau chuẩn hóa, tệp 4 khác tệp 2 ở 385/1.240 ô. Mỗi người có một phiếu cho mỗi ô hợp lệ.
+- Tệp đầy đủ của người 4 cung cấp cả MD-036–045 (khớp với `main`) và BR-036–045 (khớp với `data/Tien` tại `f647b08`). Mỗi ID chỉ xuất hiện một lần. Phần chung của tệp này dùng để đối chiếu với `anotator_4.json`.
+- [Cohen’s κ](../../reports/tpaa/kappa_pairs.csv) không trọng số tính trước khi gộp cho từng cặp và từng chiều. [Bảng tổng hợp](../../reports/tpaa/kappa_summary.csv) lấy trung bình đều 6 cặp rồi 8 chiều (0,4177). Fleiss’ κ trung bình của 8 chiều là 0,3951 trên 1.238 ô đủ bốn phiếu. Tỷ lệ trùng quan sát trung bình theo cặp là 74,62%.
+- [Bảng phiếu](../../reports/tpaa/votes.csv) có 697 ô nhất trí 4/4, 367 ô chia 3–1, 88 ô chia 2–1–1, một ô nhất trí 3/3 và một ô chia 2–1. Chọn nhãn có nhiều phiếu nhất cho 1.154 ô này. [AI phân xử](../anotations/adjudication.csv) 86 ô hòa 2–2 theo ngữ cảnh và tiêu chí.
+- Hai phiếu của người 1 bị loại ở MD-100 / Gemini (khuyết nhãn tiết lộ đáp án) và BR-049 / Qwen359BCoT (giọng điệu ghi Yes). Ba cặp có người 1 còn 154 phản hồi cho mỗi chiều này. Các cặp khác vẫn có 155 phản hồi.
 - Giữ phản hồi trên nhánh phụ trách ở MD-006 / Llama3370B và BR-029 / Expert. Chuẩn hóa hai dạng viết tắt Yes (correct) và Yes (incorrect). [Nhật ký sửa](../../reports/tpaa/repairs.csv) liệt kê 3 nhãn ngoài tập giá trị ở phần gán riêng.
 - [DAMR](../../reports/tpaa/damr.csv) bằng 100 × hits / n cho từng gia sư và chiều. Cột `source` nhận MathDial, Bridge hoặc All. Novice chỉ có ở Bridge. `All` tính theo tổng số phản hồi.
 

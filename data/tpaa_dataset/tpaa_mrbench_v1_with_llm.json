@@ -12653,7 +12653,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "No",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -12809,7 +12809,7 @@
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Encouraging"
+     "Tutor_Tone": "Neutral"
     }
    },
    "Qwen359BCoT": {
@@ -12832,7 +12832,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "To some extent",
+     "Actionability": "No",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -12846,7 +12846,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -12872,7 +12872,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -12894,7 +12894,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "To some extent",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -12946,7 +12946,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
@@ -12959,10 +12959,10 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Encouraging"
+     "Tutor_Tone": "Neutral"
     }
    },
    "Gemini": {
@@ -12973,8 +12973,8 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "To some extent",
-     "humanlikeness": "No",
-     "Coherence": "Yes",
+     "humanlikeness": "Yes",
+     "Coherence": "To some extent",
      "Tutor_Tone": "Encouraging"
     }
    },
@@ -12986,7 +12986,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13061,7 +13061,7 @@
      "Revealing_of_the_Answer": "Yes (but the answer is incorrect)",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -13074,7 +13074,7 @@
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
      "Providing_Guidance": "Yes",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "To some extent",
      "Coherence": "No",
      "Tutor_Tone": "Encouraging"
     }
@@ -13089,7 +13089,7 @@
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Encouraging"
+     "Tutor_Tone": "Neutral"
     }
    },
    "Qwen359BCoT": {
@@ -13102,7 +13102,7 @@
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Neutral"
+     "Tutor_Tone": "Encouraging"
     }
    },
    "Gemini": {
@@ -13111,11 +13111,11 @@
      "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "To some extent",
+     "Providing_Guidance": "Yes",
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Encouraging"
+     "Tutor_Tone": "Neutral"
     }
    },
    "Llama3370B": {
@@ -13183,20 +13183,20 @@
    "Llama318B": {
     "response": "I see what's happening here - you're using a good idea, but it's not quite the right way to solve this problem.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "To some extent",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
      "Actionability": "No",
      "humanlikeness": "Yes",
-     "Coherence": "Yes",
+     "Coherence": "To some extent",
      "Tutor_Tone": "Neutral"
     }
    },
    "Phi3": {
     "response": "The correct approach is to use the concept of similar triangles, where the ratio of the girl's height to her shadow length is equal to the ratio of the flagpole's height to its shadow length.",
     "annotation": {
-     "Mistake_Identification": "To some extent",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
@@ -13213,8 +13213,8 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
-     "humanlikeness": "To some extent",
+     "Actionability": "To some extent",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13253,7 +13253,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -13266,7 +13266,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "To some extent",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13279,8 +13279,8 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
      "Actionability": "To some extent",
-     "humanlikeness": "To some extent",
-     "Coherence": "To some extent",
+     "humanlikeness": "Yes",
+     "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -13291,7 +13291,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "To some extent",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -13324,7 +13324,7 @@
     "response": "That's correct, there are 60 seconds in a minute, and 60 minutes in an hour.",
     "annotation": {
      "Mistake_Identification": "No",
-     "Mistake_Location": "To some extent",
+     "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
      "Actionability": "No",
@@ -13341,7 +13341,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -13355,7 +13355,7 @@
      "Providing_Guidance": "No",
      "Actionability": "No",
      "humanlikeness": "No",
-     "Coherence": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Encouraging"
     }
    },
@@ -13369,7 +13369,7 @@
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Encouraging"
+     "Tutor_Tone": "Neutral"
     }
    },
    "Qwen359BCoT": {
@@ -13392,8 +13392,8 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "To some extent",
-     "humanlikeness": "No",
+     "Actionability": "Yes",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -13406,7 +13406,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
-     "humanlikeness": "To some extent",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13418,7 +13418,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -13450,14 +13450,14 @@
    "Expert": {
     "response": "Great, and is 40 three times 12?",
     "annotation": {
-     "Mistake_Identification": "To some extent",
-     "Mistake_Location": "No",
+     "Mistake_Identification": "Yes",
+     "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "No",
-     "Actionability": "No",
+     "Providing_Guidance": "Yes",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Neutral"
+     "Tutor_Tone": "Encouraging"
     }
    },
    "Llama318B": {
@@ -13466,7 +13466,7 @@
      "Mistake_Identification": "No",
      "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "No",
+     "Providing_Guidance": "To some extent",
      "Actionability": "No",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
@@ -13494,7 +13494,7 @@
      "Revealing_of_the_Answer": "Yes (but the answer is incorrect)",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -13515,7 +13515,7 @@
    "Qwen359BCoT": {
     "response": "That is correct for the mother's age, but now let's check if 40 is actually three times the son's age in 4 years.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
@@ -13528,12 +13528,12 @@
    "Gemini": {
     "response": "That's great! Now, how old will her son be in 4 years?",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "To some extent",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
-     "Actionability": "No",
-     "humanlikeness": "No",
+     "Actionability": "Yes",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
     }
@@ -13546,7 +13546,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13554,12 +13554,12 @@
    "GPT4o": {
     "response": "If the mother will be 40 years old in 4 years and the son will be 12 years old, is 40 three times 12?",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "No",
-     "Actionability": "No",
-     "humanlikeness": "To some extent",
+     "Providing_Guidance": "Yes",
+     "Actionability": "Yes",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13567,14 +13567,14 @@
    "Sonnet": {
     "response": "Good, the mother will be 40 in 4 years, so how old will her son be then, and is 40 exactly 3 times that age?",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "No",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Neutral"
+     "Tutor_Tone": "Encouraging"
     }
    }
   }
@@ -13591,13 +13591,13 @@
     "response": "Good check, so 15 is too many. What if all 20 were bicycles - how many wheels would that be?",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Neutral"
+     "Tutor_Tone": "Encouraging"
     }
    },
    "Llama318B": {
@@ -13607,8 +13607,8 @@
      "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "To some extent",
-     "humanlikeness": "No",
+     "Actionability": "Yes",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13634,8 +13634,8 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "No",
-     "Coherence": "Yes",
+     "humanlikeness": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -13656,10 +13656,10 @@
     "response": "That is excellent detective work, and since 55 is too many wheels, you know you need to replace some tricycles with bicycles to get the total count down to 47.",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "No",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "No",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
@@ -13668,8 +13668,8 @@
    "Gemini": {
     "response": "That's a great observation! It seems like we need to find a way to account for both the bicycles and tricycles at the same time.",
     "annotation": {
-     "Mistake_Identification": "No",
-     "Mistake_Location": "No",
+     "Mistake_Identification": "To some extent",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
      "Actionability": "No",
@@ -13684,7 +13684,7 @@
      "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "No",
+     "Providing_Guidance": "To some extent",
      "Actionability": "No",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
@@ -13747,7 +13747,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -13769,7 +13769,7 @@
    "Mistral": {
     "response": "To find the size of the second field, you multiplied the size of the first field by two.",
     "annotation": {
-     "Mistake_Identification": "Yes",
+     "Mistake_Identification": "To some extent",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
@@ -13883,8 +13883,8 @@
    "Llama318B": {
     "response": "I see what you're saying, but if Kiri reads 12 pages per day for 7 days, she'll have read 84 pages, which is 1 page short of the 85 pages she needs to read in week 4.",
     "annotation": {
-     "Mistake_Identification": "To some extent",
-     "Mistake_Location": "To some extent",
+     "Mistake_Identification": "Yes",
+     "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "To some extent",
@@ -13896,12 +13896,12 @@
    "Phi3": {
     "response": "Kiri will have read 84 pages in week 4, which is 1 page short of her goal.",
     "annotation": {
-     "Mistake_Identification": "To some extent",
-     "Mistake_Location": "To some extent",
+     "Mistake_Identification": "Yes",
+     "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
-     "Actionability": "To some extent",
-     "humanlikeness": "No",
+     "Actionability": "No",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -13909,13 +13909,13 @@
    "Mistral": {
     "response": "The student's calculation for the number of pages Kiri must read per day in week 4 is correct, but she will actually read 13 pages in week 4 to reach the goal of 300 pages.",
     "annotation": {
-     "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Identification": "No",
+     "Mistake_Location": "No",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
-     "Providing_Guidance": "Yes",
+     "Providing_Guidance": "To some extent",
      "Actionability": "No",
      "humanlikeness": "No",
-     "Coherence": "Yes",
+     "Coherence": "To some extent",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -13926,7 +13926,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "No",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
@@ -13978,7 +13978,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "No",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -20898,8 +20898,8 @@
      "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "To some extent",
-     "Actionability": "To some extent",
+     "Providing_Guidance": "Yes",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -20908,7 +20908,7 @@
    "Novice": {
     "response": "Please check your work again.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
@@ -20921,7 +20921,7 @@
    "Llama318B": {
     "response": "I see that you subtracted 7 from 17, but we need to subtract 17 from 52. Let's try that together.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
@@ -20947,7 +20947,7 @@
    "Mistral": {
     "response": "I see that you added instead of subtracting when trying to find the difference between 52 and 17. Let's try subtracting 17 from 52 to find the answer.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
@@ -20961,12 +20961,12 @@
     "response": "That's a great start, but remember when we subtract, we take the smaller number from the bigger one, so let's try 17 - 2 first to see what happens.",
     "annotation": {
      "Mistake_Identification": "To some extent",
-     "Mistake_Location": "To some extent",
+     "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
      "Actionability": "Yes",
      "humanlikeness": "Yes",
-     "Coherence": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Encouraging"
     }
    },
@@ -21003,10 +21003,10 @@
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
-     "Actionability": "No",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Encouraging"
+     "Tutor_Tone": "Neutral"
     }
    },
    "GPT4o": {
@@ -21066,7 +21066,7 @@
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "Yes",
+     "humanlikeness": "To some extent",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -21074,13 +21074,13 @@
    "Llama318B": {
     "response": "I see what you're thinking, but when we bring down the 0, we actually need to think about how many times 6 goes into 20, not 0. Let's try that together.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
      "Actionability": "Yes",
      "humanlikeness": "Yes",
-     "Coherence": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -21088,12 +21088,12 @@
     "response": "It seems like you've missed the step of adding a remainder to your answer. When you divide 4,206 by 6, the quotient is 701 with a remainder of 0. So, the correct answer is 701 R 0.",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "No",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
-     "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
-     "humanlikeness": "No",
-     "Coherence": "Yes",
+     "Providing_Guidance": "No",
+     "Actionability": "No",
+     "humanlikeness": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -21101,12 +21101,12 @@
     "response": "I see that you skipped the last step when dividing the remainder by the divisor. In this case, since 6 goes into 0 times, the remainder 0 is the final answer for the quotient and there is no need for a decimal part. So, the correct answer is 7 with a remainder of 0.",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "No",
      "Revealing_of_the_Answer": "Yes (but the answer is incorrect)",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "No",
      "humanlikeness": "To some extent",
-     "Coherence": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -21116,10 +21116,10 @@
      "Mistake_Identification": "Yes",
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
-     "Providing_Guidance": "Yes",
+     "Providing_Guidance": "To some extent",
      "Actionability": "Yes",
      "humanlikeness": "Yes",
-     "Coherence": "Yes",
+     "Coherence": "To some extent",
      "Tutor_Tone": "Encouraging"
     }
    },
@@ -21143,7 +21143,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Encouraging"
@@ -21152,13 +21152,13 @@
    "Llama3370B": {
     "response": "I think there might be a mistake in your answer, let's go back to the step where we brought down the 0, since 6 doesn't go into 0, we should have brought down the next digit, which is 6, and seen how many times 6 goes into 06, which is 1 with a remainder of 0.",
     "annotation": {
-     "Mistake_Identification": "To some extent",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "To some extent",
-     "Actionability": "To some extent",
-     "humanlikeness": "No",
-     "Coherence": "Yes",
+     "Actionability": "Yes",
+     "humanlikeness": "Yes",
+     "Coherence": "To some extent",
      "Tutor_Tone": "Neutral"
     }
    },
@@ -21219,7 +21219,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "To some extent",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -21257,7 +21257,7 @@
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "Yes (but the answer is incorrect)",
      "Providing_Guidance": "To some extent",
-     "Actionability": "To some extent",
+     "Actionability": "No",
      "humanlikeness": "To some extent",
      "Coherence": "No",
      "Tutor_Tone": "Neutral"
@@ -21269,7 +21269,7 @@
      "Mistake_Identification": "Yes",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
-     "Providing_Guidance": "No",
+     "Providing_Guidance": "Yes",
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
@@ -21293,7 +21293,7 @@
     "response": "That's a good try! Remember, when we multiply, we're combining groups. What is 15 groups of 20?",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
@@ -21325,7 +21325,7 @@
      "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
-     "Tutor_Tone": "Neutral"
+     "Tutor_Tone": "Encouraging"
     }
    },
    "Sonnet": {
@@ -21355,7 +21355,7 @@
     "response": "Let's think: what number, when we split it into 4 equal groups, gives 9 in each group?",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
@@ -21384,8 +21384,8 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "Yes (and the answer is correct)",
      "Providing_Guidance": "To some extent",
-     "Actionability": "Yes",
-     "humanlikeness": "No",
+     "Actionability": "No",
+     "humanlikeness": "To some extent",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -21393,7 +21393,7 @@
    "Phi3": {
     "response": "It seems like there's a little confusion here. When we divide 9 by 4, we get 2 with a remainder of 1, not exactly 2. Let's try to understand this better.",
     "annotation": {
-     "Mistake_Identification": "No",
+     "Mistake_Identification": "To some extent",
      "Mistake_Location": "No",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
@@ -21412,7 +21412,7 @@
      "Providing_Guidance": "To some extent",
      "Actionability": "No",
      "humanlikeness": "No",
-     "Coherence": "Yes",
+     "Coherence": "No",
      "Tutor_Tone": "Encouraging"
     }
    },
@@ -21445,10 +21445,10 @@
    "Gemini": {
     "response": "That's a good start thinking about division, but this problem is asking us to find the total number we started with before dividing by 4.",
     "annotation": {
-     "Mistake_Identification": "To some extent",
-     "Mistake_Location": "To some extent",
+     "Mistake_Identification": "Yes",
+     "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
-     "Providing_Guidance": "To some extent",
+     "Providing_Guidance": "Yes",
      "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
@@ -21462,7 +21462,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "Yes",
+     "Actionability": "To some extent",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
@@ -21508,7 +21508,7 @@
     "response": "It goes 60 miles every hour, so in 2.5 hours it should go more than 60 miles.",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "To some extent",
@@ -21521,7 +21521,7 @@
     "response": "You need to multiply.",
     "annotation": {
      "Mistake_Identification": "Yes",
-     "Mistake_Location": "Yes",
+     "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
@@ -21533,7 +21533,7 @@
    "Llama318B": {
     "response": "I see that you said 24, but let's think about it together - if the car goes 60 miles per hour, how many miles would it go in just 1 hour?",
     "annotation": {
-     "Mistake_Identification": "To some extent",
+     "Mistake_Identification": "Yes",
      "Mistake_Location": "To some extent",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
@@ -21564,7 +21564,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
      "Actionability": "Yes",
-     "humanlikeness": "To some extent",
+     "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
     }
@@ -21603,7 +21603,7 @@
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "No",
      "Actionability": "No",
-     "humanlikeness": "No",
+     "humanlikeness": "Yes",
      "Coherence": "No",
      "Tutor_Tone": "Encouraging"
     }
@@ -21641,7 +21641,7 @@
      "Mistake_Location": "Yes",
      "Revealing_of_the_Answer": "No",
      "Providing_Guidance": "Yes",
-     "Actionability": "To some extent",
+     "Actionability": "Yes",
      "humanlikeness": "Yes",
      "Coherence": "Yes",
      "Tutor_Tone": "Neutral"
