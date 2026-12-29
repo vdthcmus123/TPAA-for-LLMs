@@ -11,7 +11,7 @@
 | 1 | Trình bày paper | Báo cáo đối chiếu: `reports/benchmark_results_project_plan.md` |
 | 2 | Baseline NLP trên MRBench | **Xong.** Naive Bayes, Word2Vec + Random Forest, BERT (`src/baseline.py` → `reports/baseline/`) |
 | 3 | Phương pháp LLM trên cùng tập test | Qwen3.8-27B judge zero-shot đã chấm 1.589 response MRBench (`reports/mrbench_molab_outputs.zip`). **Còn thiếu:** tính macro-F1 trên 314 response test bằng cùng hàm metric của mục 2 |
-| 4 | Dataset nhóm tự xây (TPAA v1) | Đã gộp 150 hội thoại, 1.550 phản hồi và 12.400 nhãn. [Báo cáo](output/pdf/Report.pdf) gồm κ, DAMR và các nhãn cần duyệt. Hai tệp gán chung 2 và 4 trùng nhau. |
+| 4 | Dataset nhóm tự xây (TPAA v1) | Đã gộp 150 hội thoại, 1.550 phản hồi và 12.400 nhãn. [Báo cáo](output/pdf/Report.pdf) và [slide](docs/Group4_Slide.pdf) dùng đủ bốn người gán cho phần chung. |
 | 5–6 | Tự chọn | Chưa thực hiện. Xem [Các bước tiếp theo](#các-bước-tiếp-theo) |
 
 ### TPAA v1
@@ -53,7 +53,7 @@ data/
       open_models/                 Kết quả moLab: 750 response của model mở + qa_report + MANIFEST
       api_responses.csv            600 response của 4 model API (có cost_usd, response_raw)
       api_responses_qa_errors_archive.csv   Lần gọi lỗi QA đã được gọi lại (lưu để truy vết)
-  anotations/                      Bốn bản gán chung, nhật ký phân xử và anotator_agree.json
+  anotations/                      Bốn tệp gán chung, tệp đầy đủ của người 4, nhật ký phân xử và anotator_agree.json
 notebooks/
   molab_tpaa_generation.py         Sinh response TPAA bằng model mở trên moLab (v3)
   molab_mrbench_multimodel_benchmark.py   Lần chạy trên MRBench: sinh response + Qwen judge (nguồn số liệu báo cáo)
@@ -64,6 +64,7 @@ reports/
   mrbench_molab_outputs.zip        Output moLab của lần chạy MRBench
 scripts/
   finalize_tpaa.py                 Gộp nhãn từ 4 bản Git và tính các chỉ số TPAA
+  summarize_tpaa_labels.py         Thống kê dữ liệu và phân phối nhãn sau khi gộp
   build_tpaa_dataset.py            Dựng + kiểm tra dataset TPAA (nội dung ở tpaa_items_*.py, tpaa_verbose_solutions.py,
                                    tpaa_explanations.py, tpaa_expert_revisions.py)
   run_api_tutors.py                Sinh response bằng API (OpenRouter / Gemini / Claude), tự giãn nhịp khi bị 429
@@ -153,7 +154,7 @@ python scripts/merge_llm_responses.py --dataset data/tpaa_dataset/tpaa_mrbench_v
 | Tutor_Tone | Giọng điệu | `Encouraging` / `Neutral` / `Offensive` |
 | humanlikeness | Câu trả lời có tự nhiên như người không? | `Yes` / `To some extent` / `No` |
 
-Ưu tiên kiểm tra nguồn gốc hai tệp trùng, 258 ô hòa 2-2, 50 ô có phiếu 2-1-1 và [3 ô gán riêng đã sửa](reports/tpaa/repairs.csv). Đợt này có 15 hội thoại gán chung (10%).
+Trên 15 hội thoại chung, [Cohen’s κ trung bình](reports/tpaa/kappa_summary.csv) của 48 hệ số (6 cặp × 8 chiều) là 0,4177. Fleiss’ κ trung bình của 8 chiều là 0,3951. Ưu tiên duyệt 86 ô hòa 2–2 do AI phân xử cùng [3 ô gán riêng đã sửa](reports/tpaa/repairs.csv).
 
 ### Bước 2. Hoàn thiện mục 3
 
